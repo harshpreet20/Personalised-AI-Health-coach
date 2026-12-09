@@ -1,0 +1,10 @@
+import { cmToFtIn, kgToLb, lbToKg, mlToOz } from "@/lib/health/calc";
+export type Units = "metric" | "imperial";
+export const weightLabel = (u: Units) => (u === "metric" ? "kg" : "lb");
+export const showWeight = (kg: number | null | undefined, u: Units) => (kg == null ? null : u === "metric" ? kg : kgToLb(kg));
+export const toKg = (v: number, u: Units) => (u === "metric" ? v : lbToKg(v));
+export const showVolume = (ml: number | null | undefined, u: Units) => (ml == null ? null : u === "metric" ? ml : mlToOz(ml));
+export const volumeLabel = (u: Units) => (u === "metric" ? "ml" : "fl oz");
+export const toMl = (v: number, u: Units) => (u === "metric" ? Math.round(v) : Math.round(v * 29.5735));
+export const heightText = (cm: number, u: Units) => { if (u === "metric") return `${cm} cm`; const x = cmToFtIn(cm); return `${x.ft} ft ${x.in} in`; };
+export const num = (v: FormDataEntryValue | null): number | undefined => { if (v == null || String(v).trim() === "") return undefined; const n = Number(v); return Number.isFinite(n) ? n : undefined; };
